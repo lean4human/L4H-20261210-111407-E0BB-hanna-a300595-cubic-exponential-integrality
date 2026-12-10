@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F\\in\\mathbb{Q}[[x]]$ be the unique formal power series with $[x^0]F=0$ satisfying",
+      "id": "rational-normalization",
+      "lean_fragment": "def hannaA300595IsSource (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff F = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The notation $[x^m]F$ denotes an ordinary coefficient. The exponential is formal and is taken of a series with zero constant coefficient.",
+      "id": "ordinary-coefficients-and-formal-exponential",
+      "lean_fragment": "let E := (PowerSeries.exp ℚ).subst (PowerSeries.C ((n : ℚ) ^ 3) * F)\n    PowerSeries.coeff n E = (n : ℚ) ^ 3 * PowerSeries.coeff (n - 1) E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n[x^n]\\exp(n^3F)=n^3[x^{n-1}]\\exp(n^3F)\\qquad(n\\ge 1).\n$$",
+      "id": "positive-index-cubic-equation",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →\n    let E := (PowerSeries.exp ℚ).subst (PowerSeries.C ((n : ℚ) ^ 3) * F)\n    PowerSeries.coeff n E = (n : ℚ) ^ 3 * PowerSeries.coeff (n - 1) E",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formal target also asserts existence and uniqueness of $F$ over $\\mathbb{Q}[[x]]$.",
+      "id": "unique-rational-characterization",
+      "lean_fragment": "(∃! F : PowerSeries ℚ, hannaA300595IsSource F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that $[x^m]F\\in\\mathbb{Z}$ for every integer $m\\ge 1$.",
+      "id": "positive-degree-integrality",
+      "lean_fragment": "∀ F : PowerSeries ℚ, hannaA300595IsSource F →\n      ∀ m : ℕ, 1 ≤ m → ∃ z : ℤ, PowerSeries.coeff m F = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5a803574ac2649b9c82c53fdabfa7a0a6debde6",
+  "reading": {
+    "en": {
+      "contribution": "The target asserts unique rational existence of the normalized series and requires an integer witness for each positive ordinary coefficient.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A300595. The AUTHOR field dates the entry to 9 March 2018. The pinned TrureTuring declaration gives a later formal proof.",
+      "motivation": "Hanna asks whether the rational coefficients defined by a degree-dependent cubic formal exponential are integers at every positive index.",
+      "statement": "Let $F\\in\\mathbb{Q}[[x]]$ be the unique formal power series with $[x^0]F=0$ satisfying\n$$\n[x^n]\\exp(n^3F)=n^3[x^{n-1}]\\exp(n^3F)\\qquad(n\\ge 1).\n$$\nHanna conjectured that $[x^m]F\\in\\mathbb{Z}$ for every integer $m\\ge 1$. The formal target also asserts existence and uniqueness of $F$ over $\\mathbb{Q}[[x]]$.",
+      "title": "Hanna’s integrality conjecture for OEIS A300595"
+    },
+    "zh": {
+      "contribution": "形式化目标断言归一化有理幂级数存在且唯一，并为每个正次数的普通系数要求一个对应的整数。",
+      "credit": "Paul D. Hanna 在 OEIS A300595 提出原猜想。条目 AUTHOR 栏载明 2018 年 3 月 9 日。后续形式证明归于固定版本的 TrureTuring 声明。",
+      "motivation": "Hanna 考察由次数的立方参数与形式指数所定义的有理普通系数，是否在每个正次数都为整数。",
+      "statement": "设 $F\\in\\mathbb{Q}[[x]]$ 是常数项 $[x^0]F=0$ 且满足下式的唯一形式幂级数。\n$$\n[x^n]\\exp(n^3F)=n^3[x^{n-1}]\\exp(n^3F)\\qquad(n\\ge 1).\n$$\nHanna 猜测，对每个整数 $m\\ge 1$，都有 $[x^m]F\\in\\mathbb{Z}$。形式化目标也断言 $F$ 在 $\\mathbb{Q}[[x]]$ 中存在且唯一。",
+      "title": "Hanna 的 OEIS A300595 系数整性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111407-E0BB-hanna-a300595-cubic-exponential-integrality",
+  "review_scope": {
+    "boundary_cases": "Degree zero of F is fixed by normalization. At n equal to one the predecessor is zero. Integrality covers all degrees starting with one.",
+    "correspondence": {
+      "conclusion": "A unique normalized rational series exists, and every positive ordinary coefficient of any such series is integral.",
+      "correspondence": "Lean takes ordinary coefficients and encodes integrality as equality in the rational ring to the cast of an integer.",
+      "definitions": "F denotes the rational ordinary series A(x) with zero constant coefficient. Its scaled series is the input to the formal exponential.",
+      "hypotheses": "The cubic coefficient equation is required at each positive index n. The zero constant term is the normalization.",
+      "reviewer": "site-review-ibQs97KcM1kcGURpVnfkk114FGtRdOgpzH7uzmY8aNk",
+      "scope": "The exact A300595 integrality question is included with explicit rational characterization. The logarithm of the A300594 companion yields the same series.",
+      "source_statement": "A300595 NAME gives the cubic equation and COMMENTS paragraph two asks whether the sequence consists entirely of integers."
+    },
+    "dependencies": "The target imports Mathlib for formal exponential, substitution and coefficient extraction. The fixed TrureTuring result is a prior solution.",
+    "domains": "The formal series and coefficient equality are over ℚ, both degree variables are positive integers, and the witnesses are in ℤ.",
+    "nonvacuity": "The first conjunct requires exactly one rational witness for the full source predicate. The sequence examples are illustrations.",
+    "preparer": "site-publication-f5a803574ac2649b9c82c53fdabfa7a0a6debde6",
+    "reviewer": "site-review-ibQs97KcM1kcGURpVnfkk114FGtRdOgpzH7uzmY8aNk",
+    "source_sha256": "135f6e3e8f96c6c1e06cf73b7dd457fa625fca185c49b64904c0763f5fd3f456",
+    "target_digest": "ba761d35b977965e1e2ab885616328c4b07a1c9cb57d5a3f3cde2e837dd115d5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A300595, COMMENTS, second paragraph. NAME and OFFSET specify the coefficient equation and positive start, and EXAMPLE shows the ordinary generating function with zero term in degree zero.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna stated the conjecture in OEIS A300595. The fixed TrureTuring theorem proves existence and uniqueness over the rationals and integrality of every positive-degree ordinary coefficient.",
+    "revision": "f5a803574ac2649b9c82c53fdabfa7a0a6debde6",
+    "sha256": "135f6e3e8f96c6c1e06cf73b7dd457fa625fca185c49b64904c0763f5fd3f456"
+  },
+  "source_digest": "135f6e3e8f96c6c1e06cf73b7dd457fa625fca185c49b64904c0763f5fd3f456",
+  "sources": {
+    "README.md": {
+      "sha256": "135f6e3e8f96c6c1e06cf73b7dd457fa625fca185c49b64904c0763f5fd3f456"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The normalized rational series specified by the NAME field of OEIS A300595. -/\ndef hannaA300595IsSource (F : PowerSeries ℚ) : Prop :=\n  PowerSeries.constantCoeff F = 0 ∧ ∀ n : ℕ, 1 ≤ n →\n    let E := (PowerSeries.exp ℚ).subst (PowerSeries.C ((n : ℚ) ^ 3) * F)\n    PowerSeries.coeff n E = (n : ℚ) ^ 3 * PowerSeries.coeff (n - 1) E\n\n/-- The rational characterization and ordinary coefficient integrality in OEIS A300595. -/\ndef wishpool_target_prop : Prop :=\n  (∃! F : PowerSeries ℚ, hannaA300595IsSource F) ∧\n    ∀ F : PowerSeries ℚ, hannaA300595IsSource F →\n      ∀ m : ℕ, 1 ≤ m → ∃ z : ℤ, PowerSeries.coeff m F = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "ba761d35b977965e1e2ab885616328c4b07a1c9cb57d5a3f3cde2e837dd115d5"
+  },
+  "target_id": "proposition"
+}
