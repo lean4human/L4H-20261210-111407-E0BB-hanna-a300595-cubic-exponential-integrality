@@ -24,6 +24,30 @@
           "value": "猜想考察通过依赖次数的有理形式指数所定义的普通幂级数是否具有整数系数。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree zero of F is fixed by normalization. At n equal to one the predecessor is zero. Integrality covers all degrees starting with one.",
+        "correspondence": {
+          "conclusion": "A unique normalized rational series exists, and every positive ordinary coefficient of any such series is integral.",
+          "correspondence": "Lean takes ordinary coefficients and encodes integrality as equality in the rational ring to the cast of an integer.",
+          "definitions": "F denotes the rational ordinary series A(x) with zero constant coefficient. Its scaled series is the input to the formal exponential.",
+          "hypotheses": "The cubic coefficient equation is required at each positive index n. The zero constant term is the normalization.",
+          "reviewer": "site-review-ibQs97KcM1kcGURpVnfkk114FGtRdOgpzH7uzmY8aNk",
+          "scope": "The exact A300595 integrality question is included with explicit rational characterization. The logarithm of the A300594 companion yields the same series.",
+          "source_statement": "A300595 NAME gives the cubic equation and COMMENTS paragraph two asks whether the sequence consists entirely of integers."
+        },
+        "dependencies": "The target imports Mathlib for formal exponential, substitution and coefficient extraction. The fixed TrureTuring result is a prior solution.",
+        "domains": "The formal series and coefficient equality are over ℚ, both degree variables are positive integers, and the witnesses are in ℤ.",
+        "evidence": {
+          "audit_sha256": "4735900387d61d415a95578ca739b251aebf9aec0f36f69421111557ea21821f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5c907a5b84232af3fddce1cdae4ee09cdd0a273a5a7e23beb6ae33af92c29113"
+        },
+        "nonvacuity": "The first conjunct requires exactly one rational witness for the full source predicate. The sequence examples are illustrations.",
+        "preparer": "site-publication-f5a803574ac2649b9c82c53fdabfa7a0a6debde6",
+        "reviewer": "site-review-ibQs97KcM1kcGURpVnfkk114FGtRdOgpzH7uzmY8aNk",
+        "source_sha256": "135f6e3e8f96c6c1e06cf73b7dd457fa625fca185c49b64904c0763f5fd3f456",
+        "target_digest": "ba761d35b977965e1e2ab885616328c4b07a1c9cb57d5a3f3cde2e837dd115d5"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "f5a803574ac2649b9c82c53fdabfa7a0a6debde6",
         "sha256": "135f6e3e8f96c6c1e06cf73b7dd457fa625fca185c49b64904c0763f5fd3f456"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba761d35b977965e1e2ab885616328c4b07a1c9cb57d5a3f3cde2e837dd115d5"
     }
   }
