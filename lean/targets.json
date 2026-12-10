@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111407-E0BB-hanna-a300595-cubic-exponential-integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F\\in\\mathbb{Q}[[x]]$ be the unique formal power series with $[x^0]F=0$ satisfying\n$$\n[x^n]\\exp(n^3F)=n^3[x^{n-1}]\\exp(n^3F)\\qquad(n\\ge 1).\n$$\nHanna conjectured that $[x^m]F\\in\\mathbb{Z}$ for every integer $m\\ge 1$. The formal target also asserts existence and uniqueness of $F$ over $\\mathbb{Q}[[x]]$.",
+          "title": "Hanna’s integrality conjecture for OEIS A300595",
+          "value": "The conjecture asks for integer coefficients in an ordinary series defined through a degree-dependent rational formal exponential."
+        },
+        "zh": {
+          "statement": "设 $F\\in\\mathbb{Q}[[x]]$ 是常数项 $[x^0]F=0$ 且满足下式的唯一形式幂级数。\n$$\n[x^n]\\exp(n^3F)=n^3[x^{n-1}]\\exp(n^3F)\\qquad(n\\ge 1).\n$$\nHanna 猜测，对每个整数 $m\\ge 1$，都有 $[x^m]F\\in\\mathbb{Z}$。形式化目标也断言 $F$ 在 $\\mathbb{Q}[[x]]$ 中存在且唯一。",
+          "title": "Hanna 的 OEIS A300595 系数整性猜想",
+          "value": "猜想考察通过依赖次数的有理形式指数所定义的普通幂级数是否具有整数系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A300595, COMMENTS, second paragraph. NAME and OFFSET specify the coefficient equation and positive start, and EXAMPLE shows the ordinary generating function with zero term in degree zero.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna stated the conjecture in OEIS A300595. The fixed TrureTuring theorem proves existence and uniqueness over the rationals and integrality of every positive-degree ordinary coefficient.",
+        "revision": "f5a803574ac2649b9c82c53fdabfa7a0a6debde6",
+        "sha256": "135f6e3e8f96c6c1e06cf73b7dd457fa625fca185c49b64904c0763f5fd3f456"
+      },
+      "state": "preparing",
+      "target_digest": "ba761d35b977965e1e2ab885616328c4b07a1c9cb57d5a3f3cde2e837dd115d5"
+    }
+  }
 }
