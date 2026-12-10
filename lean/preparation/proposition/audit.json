@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero is specified separately by the normalization. The defining equation and the integrality assertion start in degree one.",
+      "clause": "rational-normalization",
+      "conclusion": "The zero constant coefficient is part of the characterization that the target says has a unique rational witness.",
+      "definitions": "PowerSeries ℚ is the ordinary rational formal series ring, and constantCoeff denotes the coefficient of degree zero.",
+      "dependencies": "This normalization gives zero constant coefficient after multiplying F by each rational scalar used in the exponential.",
+      "hypotheses": "The normalization is a zero constant term, as seen in the OEIS EXAMPLE where the ordinary series starts with x.",
+      "nonvacuity": "The target requires a rational witness satisfying the zero constant coefficient condition and every cubic equation together.",
+      "quantifiers": "Both target conjuncts quantify over series in PowerSeries ℚ, and the source predicate takes a series in that same ring.",
+      "scope_and_credit": "Paul D. Hanna’s A300595 NAME identifies the ordinary series and the EXAMPLE gives its normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the second extraction reads the exponential constant term, which is one for the normalized input.",
+      "clause": "ordinary-coefficients-and-formal-exponential",
+      "conclusion": "The equation compares ordinary rather than factorial-scaled coefficients of that formal exponential.",
+      "definitions": "PowerSeries.C makes the scalar a constant series. Its product with F is the input to formal exponential substitution.",
+      "dependencies": "Mathlib supplies rational formal exponential, substitution and ordinary coefficient extraction. No convergence condition is needed.",
+      "hypotheses": "The scaled input has zero constant coefficient, so substitution in the formal exponential is coefficientwise finite.",
+      "nonvacuity": "The target’s first conjunct supplies a normalized input series. The OEIS degree-one example displays its initial term.",
+      "quantifiers": "For each positive n the definition uses a single exponential to extract the two ordinary coefficients for that n.",
+      "scope_and_credit": "The A300595 EXAMPLE uses ordinary coefficients of F and explicitly displays factorial denominators only for the companion EGF.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower index is zero at n equal to one. The positive guard ensures natural subtraction is the intended predecessor.",
+      "clause": "positive-index-cubic-equation",
+      "conclusion": "The degree-n coefficient equals n cubed times the degree-(n minus one) coefficient, with the same exponential on both sides.",
+      "definitions": "E is exp(n cubed times F) and the outside multiplier is the rational cast of n cubed.",
+      "dependencies": "This uses only formal exponential and coefficient extraction over rationals, with the same degree-dependent scalar in both inputs.",
+      "hypotheses": "The cubic coefficient equation is required at each positive index in addition to the zero constant term condition.",
+      "nonvacuity": "A normalized rational series satisfying every equation is required by the first conjunct. The EXAMPLE illustrates the first equation.",
+      "quantifiers": "The guarded natural-number binder ranges over every positive integer n, as specified in the NAME formula.",
+      "scope_and_credit": "The defining A300595 NAME and EXAMPLE use the cube. The first COMMENTS line separately compares an identity for exp(n cubed times x).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness has a prescribed degree-zero term and must satisfy the degree-one equation as well as all later equations.",
+      "clause": "unique-rational-characterization",
+      "conclusion": "The first conjunct asserts existence and uniqueness of the normalized rational series specified in the frozen README.",
+      "definitions": "The witness predicate combines the zero constant coefficient and every positive-index cubic exponential equation.",
+      "dependencies": "The pinned prior declaration gives the first conjunct over the rational ring with no arithmetic hypothesis.",
+      "hypotheses": "The characterization assumes exactly the displayed defining conditions. The ambient ring is rational throughout.",
+      "nonvacuity": "The first conjunct requires an actual rational witness, so the integrality implication applies to a nonempty class.",
+      "quantifiers": "The unique existential covers the entire rational series ring and requires one common witness for every equation.",
+      "scope_and_credit": "The frozen manuscript makes explicit the unique rational characterization of the series identified by Hanna’s NAME and EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integrality claim includes degree one. The separate normalization already fixes degree zero to the integer zero.",
+      "clause": "positive-degree-integrality",
+      "conclusion": "The target asserts the affirmative claim from COMMENTS paragraph two, namely integrality at every positive index.",
+      "definitions": "Membership in the integers is expressed as equality in ℚ to the canonical image of an integer.",
+      "dependencies": "The ordinary coefficient is read from F itself, without factorial scaling or reliance on any finite sample.",
+      "hypotheses": "The series must satisfy the source predicate and the degree must be positive. No integral coefficient assumption is made.",
+      "nonvacuity": "Unique rational existence makes the implication nonvacuous, and the range of positive degrees has no upper bound.",
+      "quantifiers": "For each rational source F and every natural degree m at least one, there is an integer witness that may depend on m.",
+      "scope_and_credit": "Paul D. Hanna is credited for the OEIS conjecture and the pinned TrureTuring result is credited for the later positive proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c907a5b84232af3fddce1cdae4ee09cdd0a273a5a7e23beb6ae33af92c29113",
+  "repository": "lean4human/L4H-20261210-111407-E0BB-hanna-a300595-cubic-exponential-integrality",
+  "reviewer_operation": "site-review-ibQs97KcM1kcGURpVnfkk114FGtRdOgpzH7uzmY8aNk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A300595 NAME gives the positive-index cubic equation. OFFSET and EXAMPLE identify the normalized ordinary series and its positive starting index. The second COMMENTS paragraph gives unconditional integrality of all sequence terms. These elements match the Lean predicate and its integrality conjunct. The frozen manuscript explicitly adds the rational unique characterization as the first conjunct. The A300594 logarithmic formulation concerns the same series. The comparison identity, asymptotic and further recurrence are presented as formulas.",
+  "source_digest": "135f6e3e8f96c6c1e06cf73b7dd457fa625fca185c49b64904c0763f5fd3f456",
+  "target_id": "proposition"
+}
